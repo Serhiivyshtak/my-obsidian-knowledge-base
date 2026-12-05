@@ -1,6 +1,6 @@
 # Python Modules
 
-When you close the Python **interpreter** (the program that runs Python code line by line), everything you defined in it is lost. To keep code, you save it in a file and run that file. This file is called a **script**. As programs grow, it helps to split code across several files and to reuse useful functions in different programs without copying them.
+When you close the [[Python]] **interpreter** (the program that runs Python code line by line), everything you defined in it is lost. To keep code, you save it in a file and run that file. This file is called a **script**. As programs grow, it helps to split code across several files and to reuse useful functions in different programs without copying them.
 
 A **module** is a Python file (ending in `.py`) that contains definitions such as functions and variables. Its file name, without `.py`, is the module name. Inside a module, that name is stored in the special variable `__name__`. Other files can **import** a module to use what it defines.
 

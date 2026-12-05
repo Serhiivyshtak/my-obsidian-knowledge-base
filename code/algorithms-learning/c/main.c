@@ -10,33 +10,59 @@ int main() {
 
     // -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-    CircularQueue queue;
+    // CircularQueue queue;
 
-    int queueInitializationStatus = initializeQueue(&queue, 5);
+    // int queueInitializationStatus = initializeCircularQueue(&queue, 5);
 
-    if (queueInitializationStatus) {
-        return 1;
-    }
+    // if (queueInitializationStatus) {
+    //     return 1;
+    // }
 
-    enqueue(&queue, 5);
-    enqueue(&queue, 10);
-    enqueue(&queue, 15);
-    enqueue(&queue, 20);
-    enqueue(&queue, 25);
+    // enqueueToCircular(&queue, 5);
+    // enqueueToCircular(&queue, 10);
+    // enqueueToCircular(&queue, 15);
+    // enqueueToCircular(&queue, 20);
+    // enqueueToCircular(&queue, 25);
     
-    printQueue(&queue);
+    // printCircularQueue(&queue);
 
-    dequeue(&queue, NULL);
-    dequeue(&queue, NULL);
+    // dequeueFromCircular(&queue, NULL);
+    // dequeueFromCircular(&queue, NULL);
     
-    printQueue(&queue);
+    // printCircularQueue(&queue);
 
-    enqueue(&queue, 30);
-    enqueue(&queue, 35);
+    // enqueueToCircular(&queue, 30);
+    // enqueueToCircular(&queue, 35);
 
-    printQueue(&queue);
+    // printCircularQueue(&queue);
 
-    destroyQueue(&queue);
+    // destroyCircularQueue(&queue);
 
+
+    // -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    LinkedQueue queue;
+
+    initializeLinkedQueue(&queue);
+
+    enqueueToLinked(&queue, 5);
+    enqueueToLinked(&queue, 10);
+    enqueueToLinked(&queue, 15);
+    enqueueToLinked(&queue, 20);
+    enqueueToLinked(&queue, 25);
+
+    printLinkedQueue(&queue);
+
+    dequeueFromLinked(&queue, NULL);
+    dequeueFromLinked(&queue, NULL);
+
+    printLinkedQueue(&queue);
+
+    enqueueToLinked(&queue, 30);
+    enqueueToLinked(&queue, 35);
+
+    printLinkedQueue(&queue);
+
+
+    // -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
     return 0;
 }

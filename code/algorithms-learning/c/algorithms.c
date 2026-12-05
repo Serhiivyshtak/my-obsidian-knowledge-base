@@ -4,7 +4,7 @@
 
 
 // -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-int initializeQueue(CircularQueue* queue, int queueCapacity) {
+int initializeCircularQueue(CircularQueue* queue, int queueCapacity) {
     queue->items = NULL;
     queue->capacity = queue->front = queue->size = 0;
 
@@ -29,7 +29,7 @@ int initializeQueue(CircularQueue* queue, int queueCapacity) {
 
 
 // -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-void destroyQueue(CircularQueue* queue) {
+void destroyCircularQueue(CircularQueue* queue) {
     free(queue->items);
     queue->items = NULL;
     queue->capacity = queue->front = queue->size = 0;
@@ -37,19 +37,19 @@ void destroyQueue(CircularQueue* queue) {
 
 
 // -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-const int isQueueEmpty(CircularQueue* queue) {
+const int isCircularQueueEmpty(CircularQueue* queue) {
     return queue->size == 0;
 }
 
 // -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-const int isQueueFull(CircularQueue* queue) {
+const int isCircularQueueFull(CircularQueue* queue) {
     return queue->size == queue->capacity;
 }
 
 
 // -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-int enqueue(CircularQueue* queue, int newItem) {
-    if (isQueueFull(queue)) {
+int enqueueToCircular(CircularQueue* queue, int newItem) {
+    if (isCircularQueueFull(queue)) {
         printf("ERROR: Couldn't enqueue item %d because the queue is full\n", newItem);
         return 1;
     }
@@ -69,8 +69,8 @@ int enqueue(CircularQueue* queue, int newItem) {
 
 
 // -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-int dequeue(CircularQueue* queue, int* removedItem) {
-    if (isQueueEmpty(queue)) {
+int dequeueFromCircular(CircularQueue* queue, int* removedItem) {
+    if (isCircularQueueEmpty(queue)) {
         printf("ERROR: Couldn't dequeue because the queue is empty\n");
         return 1;
     }
@@ -94,13 +94,13 @@ int dequeue(CircularQueue* queue, int* removedItem) {
 
 
 // -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-void printQueue(CircularQueue* queue) {
-    if (isQueueEmpty(queue)) {
+void printCircularQueue(CircularQueue* queue) {
+    if (isCircularQueueEmpty(queue)) {
         printf("The queue is empty\n");
         return;
     }
 
-    printf("CircularQueue contents:\n");
+    printf("Queue contents:\n");
 
     for (int i = 0; i < queue->size; i++) {
         int index = (queue->front + i) % queue->capacity;
@@ -108,6 +108,87 @@ void printQueue(CircularQueue* queue) {
     }
 }
 
+
+// -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+int initializeLinkedQueue(LinkedQueue* queue) {
+    queue->pointerToHead = queue->pointerToTail = NULL;
+    return 0;
+}
+
+
+// -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+int isLinkedQueueEmpty(LinkedQueue* queue) {
+    return queue->pointerToHead == NULL;
+}
+
+// -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+int enqueueToLinked(LinkedQueue* queue, int newItem) {
+    LinkedQueueNode* newLinkedQueueNodePointer = malloc(sizeof(LinkedQueueNode));
+
+    if (newLinkedQueueNodePointer == NULL) {
+        puts("ERROR: Couldn't enqueue due to memory allocation faliure\n");
+        return 1;
+    }
+    
+    newLinkedQueueNodePointer->data = newItem;
+    newLinkedQueueNodePointer->pointerToNext = NULL;
+
+    if (queue->pointerToTail == NULL) {
+        queue->pointerToHead = newLinkedQueueNodePointer;
+    } else {
+        (queue->pointerToTail)->pointerToNext = newLinkedQueueNodePointer;
+    }
+
+    queue->pointerToTail = newLinkedQueueNodePointer;
+
+    return 0;
+}
+
+
+// -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+int dequeueFromLinked(LinkedQueue* queue, int* removedItem) {
+    if (isLinkedQueueEmpty(queue)) {
+        puts("ERROR: Couldn't dequeue because the queue is empty\n");
+        return 1;
+    }
+
+    LinkedQueueNode* oldPointerToHead = queue->pointerToHead;
+
+    if (queue->pointerToHead == queue->pointerToTail) {
+        queue->pointerToHead = queue->pointerToTail = NULL;
+    } else {
+        queue->pointerToHead = (queue->pointerToHead)->pointerToNext;
+    }
+
+    if (removedItem != NULL) {
+        *removedItem = oldPointerToHead->data;
+    }
+
+    free(oldPointerToHead);
+
+    return 0;
+}
+
+
+// -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+void printLinkedQueue(LinkedQueue* queue) {
+    if (isLinkedQueueEmpty(queue)) {
+        puts("The queue is empty\n");
+        return;
+    }
+
+    puts("Queue contents:\n");
+
+    LinkedQueueNode* currentLinkedQueueNodePointer = queue->pointerToHead;
+    int linkedQueueIndex = 0;
+
+    while(currentLinkedQueueNodePointer != NULL) {
+        printf("%d: %d\n", linkedQueueIndex, currentLinkedQueueNodePointer->data);
+
+        linkedQueueIndex++;
+        currentLinkedQueueNodePointer = currentLinkedQueueNodePointer->pointerToNext;
+    }
+}
 
 // -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 int linearSearch(int array[], int arrayLength, int searchedItem) {

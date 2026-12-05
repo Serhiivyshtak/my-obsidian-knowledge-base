@@ -4,21 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "4c63ca1cec1618b7",
+        "id": "7c1707ce27b30636",
         "type": "tabs",
         "children": [
           {
-            "id": "26215e56a7174d04",
+            "id": "2ad00894c8d58b3f",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "README.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "README"
+              "title": "New tab"
             }
           }
         ]
@@ -182,8 +178,13 @@
       "bases:Create new base": false
     }
   },
-  "active": "26215e56a7174d04",
+  "active": "2ad00894c8d58b3f",
   "lastOpenFiles": [
+    "notes/Linked List.md",
+    "notes/Circular Buffer.md",
+    "notes/Python.md",
+    "notes/Python Modules.md",
+    "README.md",
     "notes/HTTP.md",
     "code/algorithms-learning/python/__pycache__/algorithms.cpython-314.pyc",
     "code/algorithms-learning/python/__pycache__",
@@ -205,10 +206,8 @@
     "notes/C Programming Language.md",
     "notes/Pointers in C.md",
     "notes/Pointers with Arrays in C.md",
-    "README.md",
     "assets/graph.jpg",
     "assets/graph.png",
-    "notes/Python.md",
     "notes/Python OOP.md",
     "notes/SQLite Python Connection.md",
     "SQLite.md",
@@ -219,10 +218,7 @@
     "notes/SQL Exercises (DE).md",
     "notes/SQL Aggregate Functions (DE).md",
     "notes/GROUP BY in SQL (DE).md",
-    "notes/CRUD in SQL (DE).md",
     "assets/asset_image_5.webp",
-    "notes/SQL DDL (DE).md",
-    "notes/Gherkin.md",
     "assets/asset_image_4.png",
     "assets/asset_image_3.jpg",
     "assets/asset_image_2.png",
